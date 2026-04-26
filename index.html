@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Vamos Aprender ✍️🤓 - Educação Financeira Angola</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #F0F4F8; color: #1A2F3E; overflow-x: hidden; }
+    #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 0.6s ease; background: linear-gradient(135deg, #0B2B40, #1A5F7A); }
+    .splash-logo-img { max-width: 130px; max-height: 130px; object-fit: contain; margin-bottom: 1rem; border-radius: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .splash-logo { font-size: 4rem; font-weight: 800; margin-bottom: 1rem; }
+    .splash-title { font-size: 1.8rem; font-weight: 800; }
+    .splash-sub { font-size: 1rem; margin: 12px 0 30px; opacity: 0.9; }
+    .splash-btn { background: #FFD966; border: none; padding: 14px 32px; border-radius: 60px; font-weight: 800; font-size: 1rem; color: #1A2F3E; cursor: pointer; transition: transform 0.2s; }
+    #mainApp { display: none; }
+    .main-header { background: linear-gradient(135deg, #0F3B4C, #1C6E8F); color: white; padding: 1rem 1.2rem; display: flex; align-items: center; gap: 12px; }
+    .menu-hamburger { background: none; border: none; color: white; font-size: 1.6rem; cursor: pointer; }
+    .header-logo-small { width: 42px; height: 42px; object-fit: contain; border-radius: 14px; background: white; padding: 4px; }
+    .header-title { font-size: 1.2rem; font-weight: 700; }
+    .header-sub { font-size: 0.65rem; opacity: 0.85; }
+    .social-bar { background: linear-gradient(95deg, #FFFFFF, #F8FAFE); padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 18px; border-bottom: 1px solid #E2E8F0; flex-wrap: wrap; }
+    .social-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; cursor: pointer; text-decoration: none; background: #F0F4F8; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .social-icon i { font-size: 1.4rem; transition: transform 0.2s; }
+    .social-icon:hover { transform: translateY(-5px) scale(1.05); }
+    .social-icon:hover .fa-facebook-f { color: #1877F2; }
+    .social-icon:hover .fa-instagram { color: #E4405F; }
+    .social-icon:hover .fa-tiktok { color: #000000; }
+    .social-icon:hover .fa-youtube { color: #FF0000; }
+    .social-icon:hover .fa-twitter { color: #1DA1F2; }
+    .social-icon:hover .fa-spotify { color: #1DB954; }
+    .sidebar { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: white; z-index: 2000; transition: left 0.3s; padding: 2rem 1rem; overflow-y: auto; box-shadow: 4px 0 25px rgba(0,0,0,0.15); }
+    .sidebar.open { left: 0; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; visibility: hidden; opacity: 0; }
+    .overlay.active { visibility: visible; opacity: 1; }
+    .sidebar-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; font-weight: 600; color: #2C3E50; cursor: pointer; transition: all 0.2s; }
+    .sidebar-item i { width: 26px; color: #1F6E8C; }
+    .sidebar-item:hover { background: #EFF6FA; transform: translateX(4px); }
+    .page { display: none; padding: 1.2rem; padding-bottom: 80px; animation: fadeIn 0.3s; }
+    .active-page { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+    .card { background: white; border-radius: 1.8rem; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); transition: all 0.25s; cursor: pointer; border: 1px solid #EFF3F8; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 28px rgba(0,0,0,0.08); }
+    .card-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #FFB347; font-weight: 700; margin-bottom: 6px; }
+    .card-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; color: #1A2F3E; }
+    .card-desc { font-size: 0.85rem; color: #5A6E7A; line-height: 1.4; }
+    .card-meta { display: flex; justify-content: space-between; margin-top: 12px; font-size: 0.7rem; color: #8DA0AB; }
+    .card-image { width: 100%; border-radius: 1.2rem; margin-top: 10px; max-height: 180px; object-fit: cover; }
+    .btn { background: linear-gradient(95deg, #1F6E8C, #0F4C63); border: none; padding: 14px; width: 100%; border-radius: 60px; font-weight: 700; color: white; margin-top: 8px; cursor: pointer; transition: all 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-wa { background: linear-gradient(95deg, #25D366, #128C7E); }
+    .btn-outline { background: transparent; border: 1.5px solid #1F6E8C; color: #1F6E8C; }
+    .price { font-weight: 800; font-size: 1.5rem; color: #2C6E2F; margin: 8px 0; }
+    .ad-banner { background: linear-gradient(95deg, #F0F4FA, #E8EEF5); border-radius: 1.5rem; padding: 12px; margin: 16px 0; text-align: center; font-size: 0.8rem; font-weight: 600; color: #1F6E8C; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); display: flex; justify-content: space-around; padding: 8px 12px 22px; border-top: 1px solid rgba(0,0,0,0.05); z-index: 100; }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.65rem; font-weight: 600; color: #8DA0AB; cursor: pointer; }
+    .nav-item i { font-size: 1.4rem; }
+    .nav-item.active-nav { color: #FFB347; }
+    .progress-bar { background: #E4ECF2; border-radius: 30px; height: 10px; margin: 12px 0; }
+    .progress-fill { width: 32%; background: linear-gradient(90deg, #FFB347, #FF9F2E); height: 10px; border-radius: 30px; }
+    .admin-panel { position: fixed; bottom: 90px; right: 15px; z-index: 2500; }
+    .admin-toggle { background: #1F6E8C; border: none; width: 52px; height: 52px; border-radius: 30px; color: white; font-size: 1.4rem; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+    .admin-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); z-index: 4000; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; overflow-y: auto; }
+    .admin-modal.show { visibility: visible; opacity: 1; }
+    .admin-content { background: white; width: 92%; max-width: 750px; max-height: 85vh; border-radius: 36px; padding: 1.5rem; overflow-y: auto; }
+    .admin-section { border-top: 1px solid #E2E8F0; margin-top: 18px; padding-top: 16px; }
+    .admin-section h4 { color: #1F6E8C; margin-bottom: 10px; }
+    input, textarea { width: 100%; padding: 12px; margin: 6px 0 12px; border: 1.5px solid #E2E8F0; border-radius: 24px; font-family: inherit; }
+    .image-preview { max-width: 100px; max-height: 100px; border-radius: 16px; margin: 8px 0; border: 2px solid #FFB347; object-fit: cover; }
+    .popup-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 5000; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; }
+    .popup-modal.show { visibility: visible; opacity: 1; }
+    .popup-content { background: white; width: 90%; max-width: 380px; border-radius: 36px; padding: 1.8rem; text-align: center; }
+    .iban-highlight { background: #E8F5E9; padding: 12px; border-radius: 20px; font-family: monospace; font-size: 0.85rem; margin: 10px 0; word-break: break-all; }
+    .add-btn { background: #FFB347; color: #1A2F3E; margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+<div id="splash">
+  <img id="splashLogoImg" class="splash-logo-img" style="display:none;" alt="Logo">
+  <div id="splashLogoEmoji" class="splash-logo">📘✍️🤓</div>
+  <div class="splash-title" id="splashTitle">Vamos Aprender ✍️🤓<br>Let's Go</div>
+  <div class="splash-sub" id="splashSub">Aprender economia nunca foi tão simples</div>
+  <button class="splash-btn" id="startAppBtn">COMEÇAR AGORA</button>
+</div>
+
+<div id="mainApp">
+  <div class="main-header">
+    <button class="menu-hamburger" id="menuToggleBtn"><i class="fas fa-bars"></i></button>
+    <img id="headerLogoImg" class="header-logo-small" style="display:none;" alt="Logo">
+    <div><div class="header-title" id="headerTitleText">Vamos Aprender ✍️🤓</div><div class="header-sub" id="headerSubText">Aprender economia nunca foi tão simples</div></div>
+  </div>
+
+  <div class="social-bar" id="socialBar"></div>
+
+  <div class="sidebar" id="sidebar">
+    <div style="text-align:center;"><i class="fas fa-chalkboard-user" style="font-size:2rem;color:#1F6E8C;"></i><div style="font-weight:800;">Menu ✍️🤓</div></div>
+    <div class="sidebar-item" data-nav="home"><i class="fas fa-home"></i> Início</div>
+    <div class="sidebar-item" data-nav="learn"><i class="fas fa-newspaper"></i> Conteúdos</div>
+    <div class="sidebar-item" data-nav="courses"><i class="fas fa-chalkboard"></i> Cursos</div>
+    <div class="sidebar-item" data-nav="ebook"><i class="fas fa-book-open"></i> E-book</div>
+    <div class="sidebar-item" data-nav="premium"><i class="fas fa-crown"></i> Premium</div>
+    <div class="sidebar-item" data-nav="config"><i class="fas fa-sliders-h"></i> Configurações</div>
+    <div class="sidebar-item" data-nav="perfil"><i class="fas fa-user"></i> Perfil</div>
+    <div class="sidebar-item" id="closeSidebarBtn"><i class="fas fa-times"></i> Fechar</div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <div id="homePage" class="page active-page">
+    <div class="card" style="background: linear-gradient(135deg, #FFF8E7, #FFEFD5);"><i class="fas fa-lightbulb"></i> <strong id="dailyTip"></strong></div>
+    <h3>📢 Conteúdos em Destaque</h3><div id="homeFeatured"></div>
+    <div class="ad-banner" id="homeBannerAd">🔥 Promoção especial</div>
+    <button class="btn" id="siteBtnTemp"><i class="fas fa-globe"></i> Site oficial</button>
+  </div>
+  <div id="learnPage" class="page"><h3>📚 Biblioteca de Conteúdos</h3><div id="lessonsContainer"></div><div class="ad-banner" id="learnBannerAd">📘 Novos artigos</div></div>
+  <div id="coursesPage" class="page"><h3>🎓 Cursos Pagos</h3><div id="paidCoursesContainer"></div><div class="card" style="background:#E8F0FE; margin-top:8px;"><i class="fas fa-university"></i> <strong>Dados Bancários</strong><div class="iban-highlight">🏦 IBAN: AO0.0006.0000 4390.9045.3013.1</div><i class="fab fa-whatsapp" style="color:#25D366;"></i> <strong>WhatsApp:</strong> +244 954 733 837<small style="display:block; margin-top:8px;">Após pagamento, envie comprovativo no WhatsApp</small></div></div>
+  <div id="ebookPage" class="page"><h3>📖 E-book Exclusivo</h3><div id="ebookContainer"></div><div class="card" style="background:#E8F0FE;"><i class="fas fa-university"></i> <strong>Dados Bancários</strong><div class="iban-highlight">🏦 IBAN: AO0.0006.0000 4390.9045.3013.1</div><small>Após pagamento, envie comprovativo no WhatsApp</small></div></div>
+  <div id="premiumPage" class="page"><h3>👑 Área Premium</h3><div id="premiumContainer"></div></div>
+  <div id="configPage" class="page"><h3>⚙️ Configurações</h3><div class="card"><button class="btn-outline btn" id="logoutConfigBtn">Sair da conta</button></div></div>
+  <div id="perfilPage" class="page"><h3>👤 Meu Perfil</h3><div class="card"><div><strong>Usuário Aprendiz ✍️🤓</strong><br>aprendiz@email.com</div><div class="progress-bar"><div class="progress-fill"></div></div><div>Progresso: 32%</div></div></div>
+
+  <div class="bottom-nav">
+    <button class="nav-item" data-nav="home"><i class="fas fa-home"></i><span>Início</span></button>
+    <button class="nav-item" data-nav="learn"><i class="fas fa-newspaper"></i><span>Conteúdos</span></button>
+    <button class="nav-item" data-nav="courses"><i class="fas fa-chalkboard"></i><span>Cursos</span></button>
+    <button class="nav-item" data-nav="ebook"><i class="fas fa-book"></i><span>E-book</span></button>
+    <button class="nav-item" data-nav="perfil"><i class="fas fa-user"></i><span>Perfil</span></button>
+  </div>
+
+  <div class="admin-panel"><button class="admin-toggle" id="adminToggleBtn"><i class="fas fa-user-shield"></i></button></div>
+</div>
+
+<div id="strategyPopup" class="popup-modal"><div class="popup-content"><i class="fas fa-gift" style="font-size:2rem;color:#FFB347;"></i><h4>📘 Bónus Grátis!</h4><p>Receba uma aula exclusiva sobre organização financeira no WhatsApp.</p><button id="popupAcceptBtn" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Quero Receber →</button><button id="popupCloseBtn" class="btn-outline btn" style="margin-top:8px;">Agora não</button></div></div>
+
+<div id="adminModal" class="admin-modal">
+  <div class="admin-content">
+    <h3><i class="fas fa-database"></i> PAINEL ADMIN TOTAL ✍️🤓</h3>
+    <p><strong>Senha: vamosaprenderletsgO98#@€</strong></p>
+    <div class="admin-section"><h4>🌐 REDES SOCIAIS (Links)</h4>
+      <input type="text" id="socialFacebook" placeholder="Facebook URL"><input type="text" id="socialInstagram" placeholder="Instagram URL">
+      <input type="text" id="socialTikTok" placeholder="TikTok URL"><input type="text" id="socialYouTube" placeholder="YouTube URL">
+      <input type="text" id="socialX" placeholder="X (Twitter) URL"><input type="text" id="socialSpotify" placeholder="Spotify URL">
+    </div>
+    <div class="admin-section"><h4>🖼️ LOGOTIPO DO APP</h4><input type="file" id="uploadLogoFile" accept="image/*"><div id="logoPreview"></div><button class="btn-outline btn" id="clearLogoBtn">Remover Logo</button></div>
+    
+    <div class="admin-section"><h4>📰 CONTEÚDOS EDUCATIVOS (com imagens)</h4>
+      <div id="lessonsEditorArea"></div>
+      <button class="btn add-btn" id="addLessonBtn"><i class="fas fa-plus"></i> Adicionar Novo Conteúdo</button>
+      <textarea id="adminLessonsJson" rows="4" style="display:none;"></textarea>
+    </div>
+
+    <div class="admin-section"><h4>🎓 CURSOS PAGOS (JSON)</h4>
+      <div id="coursesEditorArea"></div>
+      <button class="btn add-btn" id="addCourseBtn"><i class="fas fa-plus"></i> Adicionar Curso</button>
+      <textarea id="adminCoursesJson" rows="2" style="display:none;"></textarea>
+    </div>
+
+    <div class="admin-section"><h4>📖 E-BOOK</h4><input id="adminEbookTitle"><textarea id="adminEbookDesc" rows="2"></textarea><input id="adminEbookPrice"><textarea id="adminEbookBenefits" rows="2" placeholder="Benefícios (vírgula)"></textarea></div>
+    <div class="admin-section"><h4>⭐ PREMIUM</h4><textarea id="adminPremiumBenefits" rows="2"></textarea><input id="adminPremiumPrice"></div>
+    <div class="admin-section"><h4>💡 Dica do Dia</h4><input id="adminDailyTip"></div>
+    <div class="admin-section"><h4>📢 Banners</h4><input id="adminBannerHome"><input id="adminBannerLearn"><input id="adminBannerCourses"></div>
+    <div class="admin-section"><h4>🌐 Sincronizar Site</h4><input id="syncApiUrl" placeholder="URL do JSON"><button class="btn" id="syncFromSiteBtn">Sincronizar</button></div>
+    <div class="flex-btns" style="display:flex; gap:10px; margin-top:20px;"><button class="btn" id="saveAdminDataBtn">💾 SALVAR TUDO</button><button class="btn-outline btn" id="closeAdminModalBtn">FECHAR</button></div>
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "954733837";
+  const IBAN_CODE = "AO0.0006.0000 4390.9045.3013.1";
+
+  let appConfig = {
+    social: { facebook: "", instagram: "", tiktok: "", youtube: "", x: "", spotify: "" },
+    logo: null,
+    lessons: [
+      { title: "📈 O que é inflação?", desc: "Inflação reduz o poder de compra. Aprenda a proteger seu dinheiro.", date: "2025-01-10", category: "Economia", image: "" },
+      { title: "🐷 Como poupar mesmo ganhando pouco", desc: "Métodos práticos de poupança. Comece com 10% do que recebe.", date: "2025-01-12", category: "Poupança", image: "" }
+    ],
+    paidCourses: [{ title: "🎓 Curso Liberdade Financeira", desc: "Do zero ao controle total das finanças.", price: "12.500 Kz" }],
+    ebook: { title: "Nunca mais fique sem dinheiro", desc: "Guia prático para angolanos.", price: "2.000 Kz", benefits: ["Controle total", "Elimine dívidas", "Poupe 30%"] },
+    premium: { benefits: ["Sem anúncios", "Conteúdos VIP", "E-book grátis"], price: "4.500 Kz" },
+    dailyTip: "💡 Poupe 20% assim que receber!",
+    banners: { home: "🔥 Curso em promoção -50%", learn: "📘 Leia o e-book mais vendido", courses: "🎓 Certificado incluso" },
+    syncUrl: ""
+  };
+
+  function loadConfig() { const saved = localStorage.getItem("vamos_config_full"); if(saved) Object.assign(appConfig, JSON.parse(saved)); const savedLogo = localStorage.getItem("app_logo_base64"); if(savedLogo) appConfig.logo = savedLogo; applyUI(); }
+  function saveConfig() { localStorage.setItem("vamos_config_full", JSON.stringify({ ...appConfig, logo: undefined })); if(appConfig.logo) localStorage.setItem("app_logo_base64", appConfig.logo); else localStorage.removeItem("app_logo_base64"); applyUI(); renderAll(); }
+
+  function applyUI() {
+    const splashImg = document.getElementById("splashLogoImg"); const splashEmoji = document.getElementById("splashLogoEmoji"); const headerImg = document.getElementById("headerLogoImg");
+    if(appConfig.logo) { splashImg.src = appConfig.logo; splashImg.style.display = "block"; splashEmoji.style.display = "none"; headerImg.src = appConfig.logo; headerImg.style.display = "inline-block"; }
+    else { splashImg.style.display = "none"; splashEmoji.style.display = "block"; headerImg.style.display = "none"; }
+    const bar = document.getElementById("socialBar"); bar.innerHTML = "";
+    const socialIcons = { facebook: "fab fa-facebook-f", instagram: "fab fa-instagram", tiktok: "fab fa-tiktok", youtube: "fab fa-youtube", x: "fab fa-twitter", spotify: "fab fa-spotify" };
+    for(let [key, icon] of Object.entries(socialIcons)) { if(appConfig.social[key] && appConfig.social[key].trim() !== "") { let a = document.createElement("a"); a.href = appConfig.social[key]; a.target = "_blank"; a.className = "social-icon"; a.innerHTML = `<i class="${icon}"></i>`; bar.appendChild(a); } }
+  }
+
+  function renderAll() { renderLessons(); renderCourses(); renderEbook(); renderPremium(); renderHome(); renderBanners(); }
+  function renderLessons() { document.getElementById("lessonsContainer").innerHTML = appConfig.lessons.map(l => `<div class="card"><div class="card-category">${l.category||'Artigo'}</div><div class="card-title">${l.title}</div><div class="card-desc">${l.desc}</div>${l.image ? `<img src="${l.image}" class="card-image">` : ''}<div class="card-meta">${l.date||''}</div></div>`).join(""); }
+  function renderCourses() { document.getElementById("paidCoursesContainer").innerHTML = appConfig.paidCourses.map(c => `<div class="card"><div class="card-title">${c.title}</div><div class="card-desc">${c.desc}</div><div class="price">${c.price}</div><button class="btn" onclick="alert('🎓 Curso: ${c.title}\nPagamento: Multicaixa Express ou Transferência.\nIBAN: ${IBAN_CODE}\nWhatsApp: +244 ${WHATSAPP_NUMBER}')">Comprar Agora</button><button class="btn btn-wa" onclick="window.open('https://wa.me/244${WHATSAPP_NUMBER}?text=Quero%20comprar%20o%20curso%20${encodeURIComponent(c.title)}','_blank')"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</button></div>`).join(""); }
+  function renderEbook() { const eb = appConfig.ebook; document.getElementById("ebookContainer").innerHTML = `<div class="card"><div class="card-title">${eb.title}</div><p>${eb.desc}</p><ul>${eb.benefits.map(b=>`<li>✔ ${b}</li>`).join("")}</ul><div class="price">${eb.price}</div><button class="btn" id="buyEbookBtn">Comprar Agora</button><button class="btn btn-wa" id="whatsappEbookBtn"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</button></div>`; document.getElementById("buyEbookBtn")?.addEventListener("click",()=>alert(`📘 E-book: ${eb.price}\nIBAN: ${IBAN_CODE}\nWhatsApp: +244 ${WHATSAPP_NUMBER}`)); document.getElementById("whatsappEbookBtn")?.addEventListener("click",()=>window.open(`https://wa.me/244${WHATSAPP_NUMBER}?text=Olá! Quero comprar o e-book`,"_blank")); }
+  function renderPremium() { document.getElementById("premiumContainer").innerHTML = `<div class="card"><ul>${appConfig.premium.benefits.map(b=>`<li>✔ ${b}</li>`).join("")}</ul><div class="price">${appConfig.premium.price}</div><button class="btn" onclick="alert('👑 Premium: ${appConfig.premium.price}\nIBAN: ${IBAN_CODE}\nWhatsApp: +244 ${WHATSAPP_NUMBER}')">Ativar Premium</button></div>`; }
+  function renderHome() { document.getElementById("dailyTip").innerHTML = appConfig.dailyTip; document.getElementById("homeFeatured").innerHTML = appConfig.lessons.slice(0,2).map(l => `<div class="card"><b>${l.title}</b><br>${l.desc.substring(0,60)}...</div>`).join(""); }
+  function renderBanners() { document.getElementById("homeBannerAd").innerHTML = appConfig.banners.home; document.getElementById("learnBannerAd").innerHTML = appConfig.banners.learn; document.getElementById("coursesBannerAd").innerHTML = appConfig.banners.courses; }
+
+  // ADMIN COM EDITORES VISUAIS
+  const ADMIN_PASSWORD = "vamosaprenderletsgO98#@€";
+  function buildLessonsEditor() { const container = document.getElementById("lessonsEditorArea"); container.innerHTML = ""; appConfig.lessons.forEach((l, idx) => { const div = document.createElement("div"); div.className = "card"; div.style.marginBottom = "12px"; div.innerHTML = `<strong>📘 ${l.title}</strong><br><input id="lesson_title_${idx}" value="${l.title.replace(/"/g, '&quot;')}" placeholder="Título"><textarea id="lesson_desc_${idx}" rows="2" placeholder="Descrição">${l.desc}</textarea><input id="lesson_category_${idx}" value="${l.category||''}" placeholder="Categoria"><input id="lesson_date_${idx}" value="${l.date||''}" placeholder="Data"><input type="file" id="lesson_img_${idx}" accept="image/*"><div id="lesson_img_preview_${idx}">${l.image ? `<img src="${l.image}" class="image-preview">` : ''}</div><button class="btn-outline btn" onclick="removeLesson(${idx})" style="margin-top:5px;">Remover</button>`; container.appendChild(div); const fileInput = document.getElementById(`lesson_img_${idx}`); fileInput?.addEventListener("change", (e) => { const file = e.target.files[0]; if(file){ const r = new FileReader(); r.onload = ev => { appConfig.lessons[idx].image = ev.target.result; document.getElementById(`lesson_img_preview_${idx}`).innerHTML = `<img src="${ev.target.result}" class="image-preview">`; }; r.readAsDataURL(file); } }); }); }
+  function buildCoursesEditor() { const container = document.getElementById("coursesEditorArea"); container.innerHTML = ""; appConfig.paidCourses.forEach((c, idx) => { const div = document.createElement("div"); div.className = "card"; div.innerHTML = `<strong>🎓 ${c.title}</strong><br><input id="course_title_${idx}" value="${c.title.replace(/"/g, '&quot;')}"><textarea id="course_desc_${idx}" rows="2">${c.desc}</textarea><input id="course_price_${idx}" value="${c.price}"><button class="btn-outline btn" onclick="removeCourse(${idx})">Remover Curso</button>`; container.appendChild(div); }); }
+  window.removeLesson = (idx) => { appConfig.lessons.splice(idx,1); buildLessonsEditor(); };
+  window.removeCourse = (idx) => { appConfig.paidCourses.splice(idx,1); buildCoursesEditor(); };
+  document.getElementById("addLessonBtn")?.addEventListener("click", () => { appConfig.lessons.push({ title: "Novo Conteúdo", desc: "Descrição aqui", date: new Date().toISOString().slice(0,10), category: "Geral", image: "" }); buildLessonsEditor(); });
+  document.getElementById("addCourseBtn")?.addEventListener("click", () => { appConfig.paidCourses.push({ title: "Novo Curso", desc: "Descrição do curso", price: "10.000 Kz" }); buildCoursesEditor(); });
+
+  function populateAdmin() {
+    document.getElementById("socialFacebook").value = appConfig.social.facebook || ""; document.getElementById("socialInstagram").value = appConfig.social.instagram || "";
+    document.getElementById("socialTikTok").value = appConfig.social.tiktok || ""; document.getElementById("socialYouTube").value = appConfig.social.youtube || "";
+    document.getElementById("socialX").value = appConfig.social.x || ""; document.getElementById("socialSpotify").value = appConfig.social.spotify || "";
+    document.getElementById("adminEbookTitle").value = appConfig.ebook.title; document.getElementById("adminEbookDesc").value = appConfig.ebook.desc;
+    document.getElementById("adminEbookPrice").value = appConfig.ebook.price; document.getElementById("adminEbookBenefits").value = appConfig.ebook.benefits.join(", ");
+    document.getElementById("adminPremiumBenefits").value = appConfig.premium.benefits.join(", "); document.getElementById("adminPremiumPrice").value = appConfig.premium.price;
+    document.getElementById("adminDailyTip").value = appConfig.dailyTip;
+    document.getElementById("adminBannerHome").value = appConfig.banners.home; document.getElementById("adminBannerLearn").value = appConfig.banners.learn; document.getElementById("adminBannerCourses").value = appConfig.banners.courses;
+    document.getElementById("syncApiUrl").value = appConfig.syncUrl || "";
+    buildLessonsEditor(); buildCoursesEditor();
+    const preview = document.getElementById("logoPreview"); if(appConfig.logo) preview.innerHTML = `<img src="${appConfig.logo}" class="image-preview"><br><small>Logo atual</small>`; else preview.innerHTML = "<small>Nenhuma logo</small>";
+  }
+  document.getElementById("adminToggleBtn")?.addEventListener("click", () => { const pwd = prompt("Senha de administrador:"); if(pwd === ADMIN_PASSWORD) { populateAdmin(); document.getElementById("adminModal").classList.add("show"); } else alert("Acesso negado!"); });
+  document.getElementById("saveAdminDataBtn")?.addEventListener("click", () => { try { appConfig.social = { facebook: document.getElementById("socialFacebook").value, instagram: document.getElementById("socialInstagram").value, tiktok: document.getElementById("socialTikTok").value, youtube: document.getElementById("socialYouTube").value, x: document.getElementById("socialX").value, spotify: document.getElementById("socialSpotify").value }; appConfig.ebook = { title: document.getElementById("adminEbookTitle").value, desc: document.getElementById("adminEbookDesc").value, price: document.getElementById("adminEbookPrice").value, benefits: document.getElementById("adminEbookBenefits").value.split(",").map(s=>s.trim()) }; appConfig.premium = { benefits: document.getElementById("adminPremiumBenefits").value.split(",").map(s=>s.trim()), price: document.getElementById("adminPremiumPrice").value }; appConfig.dailyTip = document.getElementById("adminDailyTip").value; appConfig.banners = { home: document.getElementById("adminBannerHome").value, learn: document.getElementById("adminBannerLearn").value, courses: document.getElementById("adminBannerCourses").value }; appConfig.syncUrl = document.getElementById("syncApiUrl").value; saveConfig(); document.getElementById("adminModal").classList.remove("show"); alert("✅ Todas as configurações salvas!"); } catch(e){ alert("Erro: "+e.message); } });
+  document.getElementById("closeAdminModalBtn")?.addEventListener("click", () => document.getElementById("adminModal").classList.remove("show"));
+  document.getElementById("uploadLogoFile")?.addEventListener("change", (e) => { const file = e.target.files[0]; if(file){ const r = new FileReader(); r.onload = ev => { appConfig.logo = ev.target.result; saveConfig(); populateAdmin(); alert("Logo atualizada!"); }; r.readAsDataURL(file); } });
+  document.getElementById("clearLogoBtn")?.addEventListener("click", () => { appConfig.logo = null; saveConfig(); populateAdmin(); alert("Logo removida."); });
+  document.getElementById("syncFromSiteBtn")?.addEventListener("click", async () => { const url = appConfig.syncUrl; if(!url){ alert("Configure URL primeiro."); return; } try { const res = await fetch(url); const data = await res.json(); if(data.lessons) appConfig.lessons = data.lessons; if(data.paidCourses) appConfig.paidCourses = data.paidCourses; if(data.ebook) appConfig.ebook = data.ebook; if(data.premium) appConfig.premium = data.premium; if(data.dailyTip) appConfig.dailyTip = data.dailyTip; saveConfig(); alert("Sincronizado!"); } catch(e){ alert("Erro: "+e.message); } });
+
+  function showPage(id) { document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page')); document.getElementById(id+"Page").classList.add("active-page"); document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active-nav')); document.querySelector(`.nav-item[data-nav="${id}"]`)?.classList.add('active-nav'); }
+  document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-nav'))));
+  document.querySelectorAll('.sidebar-item[data-nav]').forEach(i=>i.addEventListener('click',()=>{ showPage(i.getAttribute('data-nav')); document.getElementById("sidebar").classList.remove("open"); overlay.classList.remove("active"); }));
+  document.getElementById("menuToggleBtn")?.addEventListener("click",()=>{ document.getElementById("sidebar").classList.add("open"); overlay.classList.add("active"); });
+  document.getElementById("closeSidebarBtn")?.addEventListener("click",()=>{ document.getElementById("sidebar").classList.remove("open"); overlay.classList.remove("active"); });
+  overlay.addEventListener("click",()=>{ document.getElementById("sidebar").classList.remove("open"); overlay.classList.remove("active"); });
+  document.getElementById("logoutConfigBtn")?.addEventListener("click",()=>{ localStorage.clear(); alert("Sessão encerrada."); location.reload(); });
+  document.getElementById("siteBtnTemp")?.addEventListener("click",()=>alert("Site em construção"));
+
+  let popupCount=0;
+  function showPopup(){ if(popupCount<2){ document.getElementById("strategyPopup").classList.add("show"); popupCount++; } }
+  document.getElementById("popupAcceptBtn")?.addEventListener("click",()=>{ document.getElementById("strategyPopup").classList.remove("show"); window.open(`https://wa.me/244${WHATSAPP_NUMBER}?text=Olá! Gostaria de receber a aula grátis.`,"_blank"); });
+  document.getElementById("popupCloseBtn")?.addEventListener("click",()=>document.getElementById("strategyPopup").classList.remove("show"));
+
+  document.getElementById("startAppBtn")?.addEventListener("click",()=>{ document.getElementById("splash").style.opacity="0"; setTimeout(()=>{ document.getElementById("splash").style.display="none"; document.getElementById("mainApp").style.display="block"; setTimeout(showPopup,8000); },500); });
+  if(localStorage.getItem("appStarted")==="true"){ document.getElementById("splash").style.display="none"; document.getElementById("mainApp").style.display="block"; setTimeout(showPopup,8000); }
+  localStorage.setItem("appStarted","true");
+  loadConfig(); renderAll();
+</script>
+</body>
+</html>
